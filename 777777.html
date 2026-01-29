@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khám Phá Lạng Sơn</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green: #1b4332;
+            --gold: #c89d66;
+            --cream: #f4f1e9;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--cream);
+            color: var(--green);
+            overflow-x: hidden;
+        }
+
+        /* Menu điều hướng */
+        nav {
+            background: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            box-sizing: border-box;
+        }
+
+        .logo { font-family: 'Playfair Display'; font-weight: bold; font-size: 1.2rem; }
+
+        .nav-links button {
+            background: none;
+            border: none;
+            color: var(--green);
+            font-weight: 600;
+            cursor: pointer;
+            margin-left: 20px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            transition: 0.3s;
+        }
+
+        .nav-links button:hover { color: var(--gold); }
+
+        /* Các trang nội dung */
+        .page {
+            display: none; /* Mặc định ẩn tất cả */
+            padding: 120px 10% 50px 10%;
+            min-height: 100vh;
+            box-sizing: border-box;
+            animation: fadeIn 0.5s;
+        }
+
+        .active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Tiêu đề trang */
+        .page-title {
+            font-family: 'Playfair Display';
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .line { width: 80px; height: 4px; background: var(--gold); margin: 20px auto; }
+
+        /* Trang Chủ */
+        #trang-chu { text-align: center; }
+        #trang-chu h1 { font-family: 'Playfair Display'; font-size: 4rem; margin: 0; }
+        .intro-text { max-width: 800px; margin: 0 auto; line-height: 1.8; font-size: 1.1rem; }
+
+        /* Thắng Cảnh */
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-top: 30px; }
+        .card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .card img { width: 100%; height: 250px; object-fit: cover; }
+        .card-info { padding: 20px; }
+
+        /* Ẩm Thực */
+        .food-detail { background: white; border-radius: 20px; padding: 40px; display: flex; gap: 40px; align-items: center; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .food-detail img { width: 45%; border-radius: 15px; }
+        .food-info { flex: 1; line-height: 1.8; }
+
+        /* Văn Hóa */
+        .culture-box { 
+            text-align: center; 
+            background: white; 
+            padding: 50px; 
+            border-radius: 20px; 
+            border: 1px solid var(--gold);
+            line-height: 2;
+        }
+
+        /* Footer */
+        footer { background: var(--green); color: white; text-align: center; padding: 40px; margin-top: 50px; }
+        .names { color: var(--gold); font-family: 'Playfair Display'; font-size: 1.5rem; margin: 15px 0; }
+
+        @media (max-width: 850px) {
+            .grid, .food-detail { grid-template-columns: 1fr; flex-direction: column; }
+            .food-detail img { width: 100%; }
+            #trang-chu h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">LẠNG SƠN TOURISM</div>
+        <div class="nav-links">
+            <button onclick="showPage('trang-chu')">Trang Chủ</button>
+            <button onclick="showPage('thang-canh')">Thắng Cảnh</button>
+            <button onclick="showPage('am-thuc')">Ẩm Thực</button>
+            <button onclick="showPage('van-hoa')">Văn Hóa</button>
+        </div>
+    </nav>
+
+    <section id="trang-chu" class="page active">
+        <p style="letter-spacing: 4px; color: var(--gold); font-weight: 600;">WELCOME TO</p>
+        <h1>XỨ LẠNG</h1>
+        <div class="line"></div>
+        <div class="intro-text">
+            <p>Lạng Sơn, mảnh đất biên cương phía Đông Bắc, là sự hòa quyện tuyệt vời giữa danh thắng hùng vĩ và nền văn hóa ẩm thực đặc sắc. Du khách sẽ bị mê hoặc bởi đỉnh Mẫu Sơn, động Tam Thanh, và thưởng thức đặc sản lợn quay, vịt quay mắc mật, khâu nhục, phở chua, cùng rượu Mẫu Sơn thơm nồng trong các lễ hội đặc sắc. Từ đây hãy cùng đi khám phá những điều đẹp đẽ trên mảnh đất này nhé.</p>
+        </div>
+        <img src="image_510181.jpg" style="width: 100%; max-width: 900px; border-radius: 20px; margin-top: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);" alt="Toàn cảnh Lạng Sơn">
+    </section>
+
+    <section id="thang-canh" class="page">
+        <h2 class="page-title">DANH LAM THẮNG CẢNH</h2>
+        <div class="line"></div>
+        <div class="intro-text" style="text-align: center;">
+            <p>Lạng Sơn sở hữu những cảnh quan thiên nhiên tuyệt đẹp và di tích lịch sử nổi tiếng: đỉnh Mẫu Sơn (săn mây, tuyết rơi), di tích Thành Nhà Mạc, động Tam Thanh, Chùa Tiên, cửa khẩu Hữu Nghị, thung lũng hoa Bắc Sơn.</p>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <img src="image_5328b9.jpg" alt="Mẫu Sơn">
+                <div class="card-info">
+                    <h3>Đỉnh Mẫu Sơn</h3>
+                    <p>Địa điểm lý tưởng để săn mây và ngắm tuyết rơi vào mùa đông.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="image_52d355.png" alt="Thung lũng Bắc Sơn">
+                <div class="card-info">
+                    <h3>Thung lũng Bắc Sơn</h3>
+                    <p>Vẻ đẹp kỳ vĩ của những thảm hoa và cánh đồng nhìn từ trên cao.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="am-thuc" class="page">
+        <h2 class="page-title">TINH HOA ẨM THỰC</h2>
+        <div class="line"></div>
+        <div class="food-detail">
+            <img src="image_532953.jpg" alt="Đặc sản Lạng Sơn">
+            <div class="food-info">
+                <p>Nhắc đến Lạng Sơn là nhắc đến những món ăn chế biến công phu, đậm đà hương vị núi rừng như Vịt quay, lợn quay mắc mật, khâu nhục, phở chua, nem nướng Hữu Lũng, và bánh áp chao.</p>
+                <p>Mỗi món ăn đều mang trong mình bí quyết gia truyền và sự nồng hậu của con người xứ Lạng.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="van-hoa" class="page">
+        <h2 class="page-title">VĂN HÓA ĐẶC SẮC</h2>
+        <div class="line"></div>
+        <div class="culture-box">
+            <p>Lạng Sơn, vùng đất phên giậu Đông Bắc, nổi tiếng với nền văn hóa đặc sắc, giàu bản sắc của các dân tộc Tày, Nùng, Dao, Kinh. Xứ Lạng quyến rũ du khách bằng cảnh quan hùng vĩ, hệ thống di tích lịch sử lâu đời (như Tam Thanh, Nhị Thanh), các lễ hội xuân rộn ràng (hội Đền Mẫu, lồng tồng) cùng nền ẩm thực độc đáo.</p>
+            
+            <div style="margin-top: 40px; border-top: 1px dashed var(--gold); padding-top: 20px;">
+                <h3 style="font-family: 'Playfair Display';">THÀNH VIÊN DỰ ÁN</h3>
+                <div class="names">PHƯƠNG ANH • ÁNH • NGỌC • HƯƠNG</div>
+                <p>© 2026 - Khám Phá Di Sản Xứ Lạng</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>HÀNH TRÌNH DI SẢN LẠNG SƠN</p>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            // Ẩn tất cả các trang
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+
+            // Hiện trang được chọn
+            document.getElementById(pageId).classList.add('active');
+
+            // Cuộn về đầu trang mượt mà
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+
+</body>
+</html>
